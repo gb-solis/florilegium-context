@@ -11,9 +11,9 @@ local M = { ink = ink, flora = flora }
 -- file up on its own, so files from two releases can meet (a set installed in ~/texmf,
 -- a newer florilegium.sty and florilegium.lua beside the document); check_versions
 -- stops such a mix before anything is drawn. A release changes all of them together.
-M.version = "2.1.0"
+M.version = "2.2.0"
 local PARTS = { "ink", "flora", "grow", "authored", "figures", "theme-geometric", "theme-math", "theme-shells", "initial", "svg",
-  "species", "pgfmath", "native", "tracery", "shell" }
+  "species", "pgfmath", "native", "tracery", "shell", "chemistry", "theme-chemistry", "theme-glass" }
 
 local function where(file, format, module)     -- " (path)" for the message, if it can be found
   local ok, path = pcall(function()
@@ -635,7 +635,7 @@ M.authored = guarded(M.authored)
 -- load the rest of the package now, so that a mixed set stops in the preamble and not
 -- halfway through a page (florilegium-initial waits for the first initial; florilegium-svg
 -- runs only outside TeX, where it loads this file and so is checked here too)
-for _, part in ipairs({ "grow", "authored", "figures", "theme-geometric", "theme-math", "theme-shells", "tracery", "shell" }) do
+for _, part in ipairs({ "grow", "authored", "figures", "theme-geometric", "theme-math", "theme-shells", "tracery", "shell", "chemistry", "theme-chemistry", "theme-glass" }) do
   require("florilegium-" .. part)
 end
 M.check_versions()

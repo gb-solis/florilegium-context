@@ -6,10 +6,10 @@ MetaPost. The drawing code is that of the LaTeX package, `florilegium.sty`; the 
 replaces only the part that talks to TeX.
 
 This is a fork of [florilegium](https://github.com/kevinraymond/florilegium), on its
-release 2.1.0. The branch `context` adds the module in this folder. The openings the drawing
-code needs to run without LaTeX (`ink.backend`, `sync_transform`, `page_marks`, `captions`)
-are part of florilegium itself since 2.1.0; the branch also carries a fix to the fern's
-fronds in `florilegium-grow.lua` that has not been taken upstream yet.
+release 2.2.0. The branch `context` adds the module in this folder and a note atop the
+README; nothing else differs. The openings the drawing code needs to run without LaTeX
+(`ink.backend`, `sync_transform`, `page_marks`, `captions`) are part of florilegium itself
+since 2.1.0.
 
 ## Credits
 
@@ -77,8 +77,7 @@ wide enough to grow in. A complete document:
 - `\florilegiumtextend` hands the garden the space under the last line of the text. When that
   page has footnotes, which stand in that space, the garden keeps to its margin there.
 - In a narrow margin a large leaf or flower near the column's edge can still be cut off a
-  little before the text block; the garden is never drawn under the text. (Ferns are
-  shortened to fit the column in this fork.)
+  little before the text block; the garden is never drawn under the text.
 
 Lines from the module in the log start with `florilegium`; its warnings are worth reading
 when a page looks wrong.
@@ -150,8 +149,9 @@ inside a `\dorecurse`), or at the current point:
 | `env-florilegium.tex` | their look: the LaTeX package's page (A4, 11 pt Latin Modern, a 68 mm margin), article's headings, amsthm's blocks |
 
 With the module installed: copy the folder somewhere and run `context florilegium-grow.tex`.
-The examples were written for florilegium 1.3; they build with 2.1.0, but their text does not
-describe what 2.0 and 2.1 added (the species of the grown margin, shells, tracery headpieces).
+The examples were written for florilegium 1.3; they build with 2.2.0, but their text does not
+describe what 2.x added (the species of the grown margin, shells, tracery headpieces, the
+chemistry and glass themes).
 
 ## From the LaTeX package
 
@@ -193,7 +193,8 @@ blank.
 - What florilegium 2.1 added to the LaTeX package has no command here yet: `\florilegiumoff`,
   `\florilegiumon` and `\florilegiumhide`, the tracery headpieces (`headpieces`,
   `\florilegiumheadpiece`), `\florilegiuminitialframe`, and the tags of a tagged PDF. The shells
-  on the ground and `theme=shells` are drawn by the shared code and work as they do in LaTeX.
+  on the ground and the themes (`shells`, and 2.2's `chemistry` and `glass`) are drawn by the
+  shared code and work as they do in LaTeX.
 - The numbers given to `\florilegiumage`, `density`, `intensity`, `seed` and an ornament's
   `angle` are not checked as the LaTeX package checks them.
 - `sections=yes` sets the `deeptextcommand` of `section` and `subsection`, in place of one

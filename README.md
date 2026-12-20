@@ -1,6 +1,6 @@
 # florilegium
 
-> **This branch is a fork for ConTeXt.** It adds a ConTeXt LMTX module to florilegium 2.1.0:
+> **This branch is a fork for ConTeXt.** It adds a ConTeXt LMTX module to florilegium 2.2.0:
 > see [context/README.md](context/README.md). What follows is the README of the original,
 > [kevinraymond/florilegium](https://github.com/kevinraymond/florilegium).
 
@@ -215,8 +215,12 @@ The growth loop never knew what it was drawing, so a theme can redraw it. `theme
 cuts v1.3's plant from flat, straight-edged shapes, with crystals among the flowers.
 `theme=math` grows no plant at all, but figures, families of figures and equations that cascade
 down the margin and across the foot of the page. `theme=shells` lays shells sampled from genomes
-among strands of wrack, the document's cabinet of four low in the corner. [Themes](docs/themes.md)
-shows all three, and how to write one.
+among strands of wrack, the document's cabinet of four low in the corner. `theme=chemistry` is
+the laboratory: glassware, models of molecules and atoms as separate figures down the margin,
+and `theme=glass` grows the same glassware as a plant of tubing. [Themes](docs/themes.md) shows
+all five, and how to write one.
+
+<img src="gallery/chemistry.png" alt="a page with the chemistry theme" width="400"> <img src="gallery/glass.png" alt="a page with the glass theme" width="400">
 
 ## More in the margin
 
@@ -245,7 +249,7 @@ its own repository, and follows the release named beside it; questions about one
 | project | what it does | follows |
 |---|---|---|
 | [groeneveld/florilegiumTypst](https://github.com/groeneveld/florilegiumTypst) | a Typst package, the drawing code translated to Rust and run as a WebAssembly plugin, with a sumi-e plum style of its own | 1.1 |
-| [Baldomo/florilegium-typst](https://github.com/Baldomo/florilegium-typst) | a second Typst package, also a Rust port run as a WebAssembly plugin | 2.0 |
+| [Baldomo/florilegium-typst](https://github.com/Baldomo/florilegium-typst) | a second Typst package, also a Rust port run as a WebAssembly plugin | 2.1 |
 | [wilsybubs/florilegium](https://github.com/wilsybubs/florilegium) | a fork that compiles with XeLaTeX as well | 1.1 |
 | [jfoboss/florilegium](https://github.com/jfoboss/florilegium) | a JavaScript port that regrows the garden on an e-book's part-title pages, and a Claude skill (in Russian) that builds ePub, FB2 and MOBI books with it | 1.3 |
 | [amberwhitehead/florilegium](https://github.com/amberwhitehead/florilegium) | a single web page, in plain JavaScript and SVG, that grows a garden around a poem you write | 1.1 |
@@ -292,23 +296,25 @@ those plants bring.*
 | headpieces, and the tracery pic | 2.1 | set over a heading, or a pic; the margin's branch grown to its vine | **procedural** windows of Gothic tracery from a genome | Lua (LuaLaTeX); the pic also in pure TikZ |
 | shells on the ground, and the shell pic | 2.1 | laid on the margin's ground beside the root, or a pic | **procedural** shells from genomes | Lua (LuaLaTeX); the pic also in pure TikZ |
 | shells theme | 2.1 | **procedural**, packed along the wrack | **procedural** shells from genomes, among hand-designed wrack | Lua (LuaLaTeX) |
+| chemistry theme | 2.2 | **procedural**, packed into the free space | hand-designed glassware and models of molecules; an atom drawn by rule from its element's number | Lua (LuaLaTeX) |
+| glass theme | 2.2 | **procedural**, grown | hand-designed kinds, as glassware | Lua (LuaLaTeX) |
 | SVG without TeX, and the playground | both | as that release's margin | as that release's margin | any Lua 5.3 or 5.4, a browser |
 | PostScript (`postscript/florilegium.ps`) | both | **procedural**, grown | hand-designed kinds (1.3's garden) | PostScript |
 
 A species page draws about 1.7 times as much as a 1.3 page, and takes a little under twice as
 long:
 
-| | 1.3 | 2.1 |
+| | 1.3 | 2.2 |
 |---|---|---|
 | ten pages of text, no margin (LuaLaTeX) | 0.4 s, 33 KB | 0.4 s, 33 KB |
-| the same ten pages with the grown margin (LuaLaTeX) | 7.2 s, 6.3 MB | 12.5 s, 10.4 MB |
-| what the margin adds to a page | 0.68 s, 0.63 MB | 1.21 s, 1.0 MB |
-| one TikZ strip of three plants, pdfLaTeX, pure TikZ | not in 1.3 | 107 s, 1.5 MB (7.3 million words of TeX's memory) |
-| the same strip, LuaLaTeX, pure TikZ (`engine=tikz`) | not in 1.3 | 118 s, 1.5 MB |
+| the same ten pages with the grown margin (LuaLaTeX) | 7.2 s, 6.3 MB | 12.5 s, 10.7 MB |
+| what the margin adds to a page | 0.68 s, 0.63 MB | 1.22 s, 1.1 MB |
+| one TikZ strip of three plants, pdfLaTeX, pure TikZ | not in 1.3 | 105 s, 1.5 MB (7.3 million words of TeX's memory) |
+| the same strip, LuaLaTeX, pure TikZ (`engine=tikz`) | not in 1.3 | 117 s, 1.5 MB |
 | the same strip, LuaLaTeX, Lua engine (the default) | not in 1.3 | 0.9 s, 0.6 MB |
 
 *`tools/bench.tex` (seed 7, the last page short) and `tools/bench-tikz.tex`, timed on
-2026-11-17 on an Intel Core i9-13900K with LuaHBTeX 1.17.0 (TeX Live 2023), each time the
+2026-12-09 on an Intel Core i9-13900K with LuaHBTeX 1.17.0 (TeX Live 2023), each time the
 median of three runs (pure TikZ: one run). What the margin adds is the difference from the same
 text without one (option `nomargin`), per page. `make bench` measures every row again.*
 
@@ -324,7 +330,7 @@ text without one (option `nomargin`), per page. `make bench` measures every row 
   sections and their vine, the initial's arch, and how a window is drawn.
 - [Shells](docs/shells.md) describes the shells' genome, the cabinet on the margin's ground, the
   pic, and how each kind is drawn.
-- [Themes](docs/themes.md) shows geometric, math and shells, and how to write a theme.
+- [Themes](docs/themes.md) shows geometric, math, shells, chemistry and glass, and how to write a theme.
 - [How it works](docs/how-it-works.md) follows the painting, the growth loop, the reading of the
   page, the initials and the animation.
 - [SVG, Typst and the browser](docs/svg-and-web.md) and [the PostScript port](postscript/README.md)
@@ -375,6 +381,12 @@ make playground             # the browser playground at http://localhost:8000/we
   (Journal of Paleontology, 1966), its ring placed as Okabe and Yoshimura reparameterize it
   (Scientific Reports, 2017), and its whorls touch where W times D is at most 1, as McGhee
   states it (Interface Focus, 2015).
+- The chemistry theme was suggested by froggygbs
+  ([#53](https://github.com/kevinraymond/florilegium/issues/53)). Its molecule models are checked
+  against the formula and the SMILES that [PubChem](https://pubchem.ncbi.nlm.nih.gov/) records for
+  each compound, and its atoms against NIST's
+  [*Atomic Weights and Isotopic Compositions*](https://physics.nist.gov/Compositions) (both read
+  2026-11-28; `tools/chemcheck.lua` holds the values and runs the check).
 - The tracery's periods are Thomas Rickman's names (*An Attempt to Discriminate the Styles
   of English Architecture*, 1817), and its cusped heads and foiled circles follow Sven
   Havemann and Dieter W. Fellner, [*Generative Parametric Design of Gothic Window
